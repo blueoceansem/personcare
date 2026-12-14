@@ -10,7 +10,6 @@ import agenda from "@/assets/agenda_ilustracao.png.asset.json";
 import telaConsultas from "@/assets/tela_consultas.png.asset.json";
 import telaDois from "@/assets/tela_dois.png.asset.json";
 import apps from "@/assets/apps_celular.png.asset.json";
-import psicologa from "@/assets/psicologa.png.asset.json";
 import { useReveal } from "@/hooks/use-reveal";
 
 export const Route = createFileRoute("/")({
@@ -234,8 +233,18 @@ function Beneficios() {
     <section id="beneficios" className="bg-background py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-[1fr_1.1fr]">
         <div className="reveal reveal-left relative">
-          <div className="absolute inset-8 animate-blob bg-pink-soft" />
-          <img src={psicologa.url} alt="Psicóloga usando a PersonCare" loading="lazy" className="relative mx-auto w-full max-w-md animate-float" />
+          <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-3 rounded-3xl border border-border bg-pink-soft p-3 sm:gap-4 sm:p-4">
+            {[solucao[2], solucao[0], solucao[1]].map((screen, index) => (
+              <img
+                key={screen.img}
+                src={screen.img}
+                alt={screen.alt}
+                loading="lazy"
+                decoding="async"
+                className={`aspect-video w-full rounded-xl bg-background object-contain shadow-soft ${index === 0 ? "col-span-2" : ""}`}
+              />
+            ))}
+          </div>
         </div>
         <div>
           <div className="reveal"><SectionTag>Benefícios</SectionTag></div>
