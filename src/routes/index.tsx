@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import {
   ArrowRight, BadgeCheck, CalendarCheck, CalendarX, Check, ChevronDown, CreditCard, FileText,
   Lock, Mic, MessageCircle, Moon, Receipt, ShieldCheck, Smartphone, Star,
-  TrendingUp, Video, Wallet, Clock, Link2, Bell,
+  TrendingUp, Video, Wallet, Clock, Bell,
 } from "lucide-react";
 import logo from "@/assets/personcare_logo.png.asset.json";
 import agenda from "@/assets/agenda_ilustracao.png.asset.json";
@@ -264,13 +264,6 @@ function Beneficios() {
   );
 }
 
-const passos = [
-  { icon: Mic, t: "O áudio da sessão virando evolução no prontuário." },
-  { icon: Receipt, t: "O recibo e a NFS-e saindo no financeiro." },
-  { icon: Link2, t: "O paciente agendando pelo link." },
-  { icon: Smartphone, t: "O lembrete chegando no WhatsApp." },
-];
-
 // Depoimentos de exemplo: substituir pelos reais (nome, foto e relato).
 const depoimentos = [
   { n: "Dra. Marina Albuquerque", r: "Psicóloga clínica · CRP 06/123456", t: "Eu escrevia evolução até meia-noite. Hoje gravo a sessão e o prontuário já está pronto quando o paciente sai." },
@@ -289,7 +282,7 @@ function Demonstracao() {
           <h2 className="reveal mt-5 text-3xl font-bold md:text-[2.6rem]">Veja a plataforma PersonCare em funcionamento.</h2>
           <p className="reveal mt-5 text-lg text-primary-foreground/75">Da sessão gravada ao recibo emitido, é assim que fica a rotina de um psicólogo na PersonCare.</p>
         </div>
-        <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mx-auto mt-14 w-full max-w-4xl">
           <div className="reveal reveal-zoom relative overflow-hidden rounded-[1.75rem] border-4 border-background/10 shadow-soft">
             <video
               controls
@@ -303,14 +296,6 @@ function Demonstracao() {
               <a href={PLATFORM_VIDEO_URL}>Abrir vídeo da PersonCare</a>
             </video>
           </div>
-          <ol className="space-y-4">
-            {passos.map((p, i) => (
-              <li key={p.t} className="reveal reveal-right icon-hover flex items-center gap-4 rounded-2xl bg-background/10 p-4 backdrop-blur-sm transition hover:bg-background/15" style={{ transitionDelay: `${i * 110}ms` }}>
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pink"><p.icon className="h-6 w-6" /></span>
-                <span className="min-w-0"><span className="block text-xs font-semibold text-pink-soft/80">Passo {i + 1}</span>{p.t}</span>
-              </li>
-            ))}
-          </ol>
         </div>
         <div className="mt-20 grid gap-6 md:grid-cols-3">
           {depoimentos.map((d, i) => (
