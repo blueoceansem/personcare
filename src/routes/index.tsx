@@ -180,9 +180,9 @@ function Dores() {
 }
 
 const solucao = [
-  { icon: Mic, tag: "Durante e depois da sessão", t: "prontuário sem hora extra", d: "Atenda presencialmente ou por telepsicologia. A anamnese, as escalas e a evolução ficam registradas. A partir do plano Profissional, o áudio da sessão vira texto direto no prontuário.", img: telaConsultas.url, alt: "Tela de cadastro de consulta na PersonCare" },
-  { icon: Wallet, tag: "No fim do mês", t: "financeiro que fecha", d: "Cobranças com lembrete automático, entradas, saídas e relatórios organizados, com NFS-e e recibo pelo Receita Saúde emitidos no próprio sistema.", img: "https://personcare.com.br/imgs/personCare_financeiro.png", alt: "Tela de registro de faturamento da PersonCare" },
-  { icon: CalendarCheck, tag: "Antes da sessão", t: "agenda que se confirma sozinha", d: "O paciente agenda pelo seu link, tudo sincroniza com o Google Agenda e o lembrete sai automático no WhatsApp, sem limite de mensagens.", img: telaDois.url, alt: "Tela de agenda e registro de consultas da PersonCare" },
+  { tag: "Durante e depois da sessão", t: "prontuário sem hora extra", d: "Atenda presencialmente ou por telepsicologia. A anamnese, as escalas e a evolução ficam registradas. A partir do plano Profissional, o áudio da sessão vira texto direto no prontuário.", img: telaConsultas.url, alt: "Tela de cadastro de consulta na PersonCare" },
+  { tag: "No fim do mês", t: "financeiro que fecha", d: "Cobranças com lembrete automático, entradas, saídas e relatórios organizados, com NFS-e e recibo pelo Receita Saúde emitidos no próprio sistema.", img: "https://personcare.com.br/imgs/personCare_financeiro.png", alt: "Tela de registro de faturamento da PersonCare" },
+  { tag: "Antes da sessão", t: "agenda que se confirma sozinha", d: "O paciente agenda pelo seu link, tudo sincroniza com o Google Agenda e o lembrete sai automático no WhatsApp, sem limite de mensagens.", img: telaDois.url, alt: "Tela de agenda e registro de consultas da PersonCare" },
 ];
 
 function Solucao() {
@@ -204,8 +204,7 @@ function Solucao() {
           {solucao.map((s, i) => (
             <div key={s.t} className={`grid items-center gap-10 lg:grid-cols-2 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
               <div className={`reveal ${i % 2 ? "reveal-right" : "reveal-left"}`}>
-                <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand text-primary-foreground shadow-pink"><s.icon className="h-8 w-8 animate-wiggle" /></span>
-                <p className="mt-6 text-sm font-semibold uppercase tracking-widest text-pink">{s.tag}</p>
+                <p className="text-sm font-semibold uppercase tracking-widest text-pink">{s.tag}</p>
                 <h3 className="mt-2 text-2xl font-bold text-navy md:text-3xl first-letter:uppercase">{s.t}</h3>
                 <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{s.d}</p>
               </div>
