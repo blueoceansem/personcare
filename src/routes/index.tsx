@@ -2,12 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import {
   ArrowRight, BadgeCheck, CalendarCheck, CalendarX, Check, ChevronDown, CreditCard, FileText,
-  Lock, Mic, MessageCircle, Moon, Play, Receipt, ShieldCheck, Smartphone, Sparkles, Star,
+  Lock, Mic, MessageCircle, Moon, Receipt, ShieldCheck, Smartphone, Star,
   TrendingUp, Video, Wallet, Clock, Link2, Bell,
 } from "lucide-react";
 import logo from "@/assets/personcare_logo.png.asset.json";
 import agenda from "@/assets/agenda_ilustracao.png.asset.json";
-import infoSistema from "@/assets/info_sistema.png.asset.json";
 import telaConsultas from "@/assets/tela_consultas.png.asset.json";
 import telaDois from "@/assets/tela_dois.png.asset.json";
 import apps from "@/assets/apps_celular.png.asset.json";
@@ -28,7 +27,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const CTA_URL = "https://personcare.com.br/";
+const CTA_URL = "https://portal.personcare.com.br/registrar?t=svgafp&";
+const PLATFORM_VIDEO_URL = "https://cnd-personcare.nyc3.cdn.digitaloceanspaces.com/VSL/VSL-GESTAO-PROFISSIONALISMO.mp4";
 
 function CtaButton({ children = "Testar grátis", variant = "pink", className = "" }: { children?: ReactNode; variant?: "pink" | "white"; className?: string }) {
   const styles =
@@ -38,7 +38,7 @@ function CtaButton({ children = "Testar grátis", variant = "pink", className = 
   return (
     <a href={CTA_URL} className={`group inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-semibold transition-all duration-300 hover:-translate-y-1 ${styles} ${className}`}>
       {children}
-      <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+
     </a>
   );
 }
@@ -75,7 +75,7 @@ function Header() {
         <nav className="hidden items-center gap-8 text-sm font-medium text-navy lg:flex">
           <a href="#solucao" className="hover:text-pink">Solução</a>
           <a href="#beneficios" className="hover:text-pink">Benefícios</a>
-          <a href="#demonstracao" className="hover:text-pink">Demonstração</a>
+          <a href="#plataforma" className="hover:text-pink">Plataforma</a>
           <a href="#planos" className="hover:text-pink">Planos</a>
           <a href="#faq" className="hover:text-pink">FAQ</a>
         </nav>
@@ -94,7 +94,7 @@ function Hero() {
       <Puzzle className="pointer-events-none absolute right-[45%] top-16 h-7 w-7 animate-float text-navy/20 [animation-delay:1.5s]" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-10 lg:grid-cols-2">
         <div>
-          <div className="reveal"><SectionTag>Feito para psicólogos</SectionTag></div>
+          <p className="reveal text-sm font-semibold text-navy">Gestão do consultório de psicologia</p>
           <h1 className="reveal mt-6 text-4xl font-bold leading-[1.12] text-navy md:text-5xl xl:text-[3.4rem]">
             Seu sistema só agenda. <span className="text-gradient">A PersonCare transcreve a sessão e escreve o prontuário.</span>
           </h1>
@@ -180,9 +180,9 @@ function Dores() {
 }
 
 const solucao = [
-  { icon: Mic, tag: "Durante e depois da sessão", t: "prontuário sem hora extra", d: "Atenda presencialmente ou por telepsicologia. A anamnese, as escalas e a evolução ficam registradas. A partir do plano Profissional, o áudio da sessão vira texto direto no prontuário.", img: telaDois.url },
-  { icon: Wallet, tag: "No fim do mês", t: "financeiro que fecha", d: "Cobranças com lembrete automático, entradas, saídas e relatórios organizados, com NFS-e e recibo pelo Receita Saúde emitidos no próprio sistema.", img: infoSistema.url },
-  { icon: CalendarCheck, tag: "Antes da sessão", t: "agenda que se confirma sozinha", d: "O paciente agenda pelo seu link, tudo sincroniza com o Google Agenda e o lembrete sai automático no WhatsApp, sem limite de mensagens.", img: telaConsultas.url },
+  { icon: Mic, tag: "Durante e depois da sessão", t: "prontuário sem hora extra", d: "Atenda presencialmente ou por telepsicologia. A anamnese, as escalas e a evolução ficam registradas. A partir do plano Profissional, o áudio da sessão vira texto direto no prontuário.", img: telaConsultas.url, alt: "Tela de cadastro de consulta na PersonCare" },
+  { icon: Wallet, tag: "No fim do mês", t: "financeiro que fecha", d: "Cobranças com lembrete automático, entradas, saídas e relatórios organizados, com NFS-e e recibo pelo Receita Saúde emitidos no próprio sistema.", img: "https://personcare.com.br/imgs/personCare_financeiro.png", alt: "Tela de registro de faturamento da PersonCare" },
+  { icon: CalendarCheck, tag: "Antes da sessão", t: "agenda que se confirma sozinha", d: "O paciente agenda pelo seu link, tudo sincroniza com o Google Agenda e o lembrete sai automático no WhatsApp, sem limite de mensagens.", img: telaDois.url, alt: "Tela de agenda e registro de consultas da PersonCare" },
 ];
 
 function Solucao() {
@@ -211,7 +211,7 @@ function Solucao() {
               </div>
               <div className={`reveal ${i % 2 ? "reveal-left" : "reveal-right"} relative`}>
                 <div className="absolute -inset-4 rotate-2 rounded-[2rem] bg-brand opacity-20" />
-                <img src={s.img} alt={`${s.tag}: ${s.t}`} loading="lazy" className="relative w-full rounded-[1.5rem] bg-background object-contain shadow-soft" />
+                <img src={s.img} alt={s.alt} loading="lazy" className="relative w-full rounded-[1.5rem] bg-background object-contain shadow-soft" />
               </div>
             </div>
           ))}
@@ -272,21 +272,28 @@ const depoimentos = [
 
 function Demonstracao() {
   return (
-    <section id="demonstracao" className="relative overflow-hidden bg-navy text-primary-foreground">
+    <section id="plataforma" className="relative overflow-hidden bg-navy text-primary-foreground">
       <Wave flip className="text-background" />
       <Puzzle className="pointer-events-none absolute left-[-60px] top-1/3 h-64 w-64 text-background/5 animate-float" />
       <div className="relative mx-auto max-w-7xl px-5 py-16">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="reveal"><SectionTag light>Demonstração</SectionTag></div>
-          <h2 className="reveal mt-5 text-3xl font-bold md:text-[2.6rem]">Veja a PersonCare funcionando em menos de 2 minutos.</h2>
+          <div className="reveal"><SectionTag light>Plataforma</SectionTag></div>
+          <h2 className="reveal mt-5 text-3xl font-bold md:text-[2.6rem]">Veja a plataforma PersonCare em funcionamento.</h2>
           <p className="reveal mt-5 text-lg text-primary-foreground/75">Da sessão gravada ao recibo emitido, é assim que fica a rotina de um psicólogo na PersonCare.</p>
         </div>
         <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div className="reveal reveal-zoom relative overflow-hidden rounded-[1.75rem] border-4 border-background/10 shadow-soft">
-            <img src={telaConsultas.url} alt="Demonstração da PersonCare" loading="lazy" className="w-full" />
-            <div className="absolute inset-0 flex items-center justify-center bg-navy-deep/50">
-              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-pink animate-pulse-ring"><Play className="ml-1 h-9 w-9 fill-current" /></span>
-            </div>
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={telaConsultas.url}
+              aria-label="Vídeo da plataforma PersonCare"
+              className="aspect-video w-full bg-navy-deep object-contain"
+            >
+              <source src={PLATFORM_VIDEO_URL} type="video/mp4" />
+              <a href={PLATFORM_VIDEO_URL}>Abrir vídeo da PersonCare</a>
+            </video>
           </div>
           <ol className="space-y-4">
             {passos.map((p, i) => (
@@ -358,7 +365,7 @@ function Planos() {
           <div className="reveal"><SectionTag>Planos</SectionTag></div>
           <h2 className="reveal mt-5 text-3xl font-bold text-navy md:text-[2.6rem]">Comece hoje, sem risco nenhum.</h2>
           <p className="reveal mt-5 inline-flex items-start gap-3 rounded-2xl bg-pink-soft px-6 py-4 text-left text-navy">
-            <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-pink animate-wiggle" />
+
             Se uma sessão sua custa mais de R$ 69,90, evitar uma única falta no mês já paga o plano.
           </p>
         </div>
