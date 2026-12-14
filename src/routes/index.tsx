@@ -438,8 +438,7 @@ function Faq() {
 function Footer() {
   return (
     <footer className="bg-navy-deep py-10 text-primary-foreground/70">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-sm md:flex-row">
-        <span className="inline-flex items-center gap-2 font-bold text-primary-foreground"><Puzzle className="h-6 w-6 text-pink" />PERSON<span className="text-pink">CARE</span></span>
+      <div className="mx-auto max-w-7xl px-5 text-center text-sm">
         <p>© {new Date().getFullYear()} PersonCare. Gestão para psicólogos.</p>
       </div>
     </footer>
