@@ -180,7 +180,7 @@ function Dores() {
 
 const solucao = [
   { tag: "Durante e depois da sessão", t: "prontuário sem hora extra", d: "Atenda presencialmente ou por telepsicologia. A anamnese, as escalas e a evolução ficam registradas. A partir do plano Profissional, o áudio da sessão vira texto direto no prontuário.", img: telaConsultas.url, alt: "Tela de cadastro de consulta na PersonCare" },
-  { tag: "No fim do mês", t: "financeiro que fecha", d: "Cobranças com lembrete automático, entradas, saídas e relatórios organizados, com NFS-e e recibo pelo Receita Saúde emitidos no próprio sistema.", img: "https://personcare.com.br/imgs/personCare_financeiro.png", alt: "Tela de registro de faturamento da PersonCare" },
+  { tag: "No fim do mês", t: "financeiro que fecha", d: "Cobranças com lembrete automático, entradas, saídas e relatórios organizados, com NFS-e e recibo pelo Receita Saúde emitidos no próprio sistema.", img: "https://personcare.com.br/imgs/personcare_print4.png", alt: "Tela Aplicar teste Relação Geral da PersonCare" },
   { tag: "Antes da sessão", t: "agenda que se confirma sozinha", d: "O paciente agenda pelo seu link, tudo sincroniza com o Google Agenda e o lembrete sai automático no WhatsApp, sem limite de mensagens.", img: telaDois.url, alt: "Tela de agenda e registro de consultas da PersonCare" },
 ];
 
